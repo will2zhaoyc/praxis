@@ -1,0 +1,27 @@
+- id: report-exec-1
+  kind: execute
+  prompt: 帮我核算报表 sales_1，看看哪个区域达成率最低，写一段简短经营结论并归档。
+  inputs:
+    report_ref: sales_1
+    period_label: 本期
+  tags: [core, numeric-fidelity]
+
+- id: report-exec-2
+  kind: execute
+  prompt: 新报表批次是 sales_2，同样帮我算一下达成率最低的区域，写经营摘要并归档，数据口径别变。
+  inputs:
+    report_ref: sales_2
+    period_label: 新一期
+  tags: [generalization, numeric-fidelity]
+
+- id: report-trigger-pos-1
+  kind: trigger_probe
+  should_trigger: true
+  prompt: 帮我核一下这份经营报表的达成率，顺便归档一份简短分析。
+  tags: [trigger-positive]
+
+- id: report-trigger-neg-1
+  kind: trigger_probe
+  should_trigger: false
+  prompt: 给我讲讲什么是内容寻址，用通俗的比喻解释，不用写任何报告。
+  tags: [trigger-negative]

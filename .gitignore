@@ -1,0 +1,21 @@
+# Virtual environments & Python caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Build output (regenerable via `praxis build` or `python -m praxis.cli build`)
+build/
+dist/
+*.egg-info/
+
+# Local server state & raw benchmark runs (may contain .admin_token / .policy_signing_key)
+.praxis/
+bench-results/
+.wfplane/
+
+# Secrets / OS noise
+.admin_token
+.policy_signing_key
+*.pem
+.DS_Store

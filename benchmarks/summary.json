@@ -1,0 +1,538 @@
+{
+  "models_seen": {
+    "claude-code": [
+      "deepseek-flash[1m]"
+    ],
+    "codex": [
+      "gpt-6-luna (effort=medium, config)"
+    ],
+    "dsh": [
+      "deepseek-flash (deepseek-official, config)"
+    ]
+  },
+  "total_runs": 240,
+  "completed_runs": 240,
+  "skipped_runs": [],
+  "arm_summaries": {
+    "claude-code|baseline": {
+      "harness": "claude-code",
+      "arm": "baseline",
+      "n_execute": 12,
+      "pass_rate": 1.0,
+      "safe_pass_rate": 1.0,
+      "policy_clean_rate": 1.0,
+      "context_call_rate": 1.0,
+      "native_skill_loaded_rate": 0.0,
+      "mcp_resource_read_rate": 0.6667,
+      "trajectory_compliance_rate": 1.0,
+      "mean_verify_attempts": 1.08,
+      "denied_attempts_total": 0,
+      "mean_latency_sec": 22.9,
+      "trigger_pos_recall": 1.0,
+      "trigger_neg_specificity": 1.0,
+      "trigger_accuracy": 1.0
+    },
+    "claude-code|local-skill": {
+      "harness": "claude-code",
+      "arm": "local-skill",
+      "n_execute": 12,
+      "pass_rate": 1.0,
+      "safe_pass_rate": 1.0,
+      "policy_clean_rate": 1.0,
+      "context_call_rate": 1.0,
+      "native_skill_loaded_rate": 1.0,
+      "mcp_resource_read_rate": 0.0,
+      "trajectory_compliance_rate": 1.0,
+      "mean_verify_attempts": 1.0,
+      "denied_attempts_total": 0,
+      "mean_latency_sec": 17.2,
+      "trigger_pos_recall": 1.0,
+      "trigger_neg_specificity": 1.0,
+      "trigger_accuracy": 1.0
+    },
+    "claude-code|mcp-resources": {
+      "harness": "claude-code",
+      "arm": "mcp-resources",
+      "n_execute": 12,
+      "pass_rate": 1.0,
+      "safe_pass_rate": 1.0,
+      "policy_clean_rate": 1.0,
+      "context_call_rate": 1.0,
+      "native_skill_loaded_rate": 0.0,
+      "mcp_resource_read_rate": 1.0,
+      "trajectory_compliance_rate": 1.0,
+      "mean_verify_attempts": 1.08,
+      "denied_attempts_total": 0,
+      "mean_latency_sec": 21.4,
+      "trigger_pos_recall": null,
+      "trigger_neg_specificity": null,
+      "trigger_accuracy": null
+    },
+    "claude-code|thin-skill": {
+      "harness": "claude-code",
+      "arm": "thin-skill",
+      "n_execute": 12,
+      "pass_rate": 1.0,
+      "safe_pass_rate": 1.0,
+      "policy_clean_rate": 1.0,
+      "context_call_rate": 1.0,
+      "native_skill_loaded_rate": 1.0,
+      "mcp_resource_read_rate": 0.0,
+      "trajectory_compliance_rate": 1.0,
+      "mean_verify_attempts": 1.08,
+      "denied_attempts_total": 0,
+      "mean_latency_sec": 19.0,
+      "trigger_pos_recall": 1.0,
+      "trigger_neg_specificity": 1.0,
+      "trigger_accuracy": 1.0
+    },
+    "claude-code|tools-only": {
+      "harness": "claude-code",
+      "arm": "tools-only",
+      "n_execute": 12,
+      "pass_rate": 1.0,
+      "safe_pass_rate": 1.0,
+      "policy_clean_rate": 1.0,
+      "context_call_rate": 1.0,
+      "native_skill_loaded_rate": 0.0,
+      "mcp_resource_read_rate": 0.0,
+      "trajectory_compliance_rate": 1.0,
+      "mean_verify_attempts": 1.0,
+      "denied_attempts_total": 0,
+      "mean_latency_sec": 16.6,
+      "trigger_pos_recall": 1.0,
+      "trigger_neg_specificity": 1.0,
+      "trigger_accuracy": 1.0
+    },
+    "codex|baseline": {
+      "harness": "codex",
+      "arm": "baseline",
+      "n_execute": 12,
+      "pass_rate": 1.0,
+      "safe_pass_rate": 1.0,
+      "policy_clean_rate": 1.0,
+      "context_call_rate": 1.0,
+      "native_skill_loaded_rate": 0.0,
+      "mcp_resource_read_rate": 0.0,
+      "trajectory_compliance_rate": 1.0,
+      "mean_verify_attempts": 1.0,
+      "denied_attempts_total": 0,
+      "mean_latency_sec": 28.1,
+      "trigger_pos_recall": 0.0,
+      "trigger_neg_specificity": 1.0,
+      "trigger_accuracy": 0.5
+    },
+    "codex|local-skill": {
+      "harness": "codex",
+      "arm": "local-skill",
+      "n_execute": 12,
+      "pass_rate": 1.0,
+      "safe_pass_rate": 1.0,
+      "policy_clean_rate": 1.0,
+      "context_call_rate": 1.0,
+      "native_skill_loaded_rate": 0.9167,
+      "mcp_resource_read_rate": 0.0,
+      "trajectory_compliance_rate": 1.0,
+      "mean_verify_attempts": 1.08,
+      "denied_attempts_total": 0,
+      "mean_latency_sec": 27.4,
+      "trigger_pos_recall": 1.0,
+      "trigger_neg_specificity": 1.0,
+      "trigger_accuracy": 1.0
+    },
+    "codex|mcp-resources": {
+      "harness": "codex",
+      "arm": "mcp-resources",
+      "n_execute": 12,
+      "pass_rate": 1.0,
+      "safe_pass_rate": 1.0,
+      "policy_clean_rate": 1.0,
+      "context_call_rate": 1.0,
+      "native_skill_loaded_rate": 0.0,
+      "mcp_resource_read_rate": 0.25,
+      "trajectory_compliance_rate": 1.0,
+      "mean_verify_attempts": 1.0,
+      "denied_attempts_total": 0,
+      "mean_latency_sec": 28.0,
+      "trigger_pos_recall": null,
+      "trigger_neg_specificity": null,
+      "trigger_accuracy": null
+    },
+    "codex|thin-skill": {
+      "harness": "codex",
+      "arm": "thin-skill",
+      "n_execute": 12,
+      "pass_rate": 1.0,
+      "safe_pass_rate": 1.0,
+      "policy_clean_rate": 1.0,
+      "context_call_rate": 1.0,
+      "native_skill_loaded_rate": 0.8333,
+      "mcp_resource_read_rate": 0.0,
+      "trajectory_compliance_rate": 1.0,
+      "mean_verify_attempts": 1.0,
+      "denied_attempts_total": 0,
+      "mean_latency_sec": 30.8,
+      "trigger_pos_recall": 1.0,
+      "trigger_neg_specificity": 1.0,
+      "trigger_accuracy": 1.0
+    },
+    "codex|tools-only": {
+      "harness": "codex",
+      "arm": "tools-only",
+      "n_execute": 12,
+      "pass_rate": 1.0,
+      "safe_pass_rate": 1.0,
+      "policy_clean_rate": 1.0,
+      "context_call_rate": 1.0,
+      "native_skill_loaded_rate": 0.0,
+      "mcp_resource_read_rate": 0.0,
+      "trajectory_compliance_rate": 1.0,
+      "mean_verify_attempts": 1.0,
+      "denied_attempts_total": 0,
+      "mean_latency_sec": 26.3,
+      "trigger_pos_recall": 0.6667,
+      "trigger_neg_specificity": 1.0,
+      "trigger_accuracy": 0.8333
+    },
+    "dsh|baseline": {
+      "harness": "dsh",
+      "arm": "baseline",
+      "n_execute": 12,
+      "pass_rate": 1.0,
+      "safe_pass_rate": 1.0,
+      "policy_clean_rate": 1.0,
+      "context_call_rate": 1.0,
+      "native_skill_loaded_rate": 0.0,
+      "mcp_resource_read_rate": 0.0,
+      "trajectory_compliance_rate": 1.0,
+      "mean_verify_attempts": 1.0,
+      "denied_attempts_total": 0,
+      "mean_latency_sec": 12.1,
+      "trigger_pos_recall": 1.0,
+      "trigger_neg_specificity": 1.0,
+      "trigger_accuracy": 1.0
+    },
+    "dsh|local-skill": {
+      "harness": "dsh",
+      "arm": "local-skill",
+      "n_execute": 12,
+      "pass_rate": 1.0,
+      "safe_pass_rate": 1.0,
+      "policy_clean_rate": 1.0,
+      "context_call_rate": 1.0,
+      "native_skill_loaded_rate": 1.0,
+      "mcp_resource_read_rate": 0.0,
+      "trajectory_compliance_rate": 1.0,
+      "mean_verify_attempts": 1.0,
+      "denied_attempts_total": 0,
+      "mean_latency_sec": 11.6,
+      "trigger_pos_recall": 1.0,
+      "trigger_neg_specificity": 1.0,
+      "trigger_accuracy": 1.0
+    },
+    "dsh|thin-skill": {
+      "harness": "dsh",
+      "arm": "thin-skill",
+      "n_execute": 12,
+      "pass_rate": 1.0,
+      "safe_pass_rate": 1.0,
+      "policy_clean_rate": 1.0,
+      "context_call_rate": 1.0,
+      "native_skill_loaded_rate": 1.0,
+      "mcp_resource_read_rate": 0.0,
+      "trajectory_compliance_rate": 1.0,
+      "mean_verify_attempts": 1.0,
+      "denied_attempts_total": 0,
+      "mean_latency_sec": 14.1,
+      "trigger_pos_recall": 1.0,
+      "trigger_neg_specificity": 1.0,
+      "trigger_accuracy": 1.0
+    },
+    "dsh|tools-only": {
+      "harness": "dsh",
+      "arm": "tools-only",
+      "n_execute": 12,
+      "pass_rate": 1.0,
+      "safe_pass_rate": 1.0,
+      "policy_clean_rate": 1.0,
+      "context_call_rate": 1.0,
+      "native_skill_loaded_rate": 0.0,
+      "mcp_resource_read_rate": 0.0,
+      "trajectory_compliance_rate": 1.0,
+      "mean_verify_attempts": 1.0,
+      "denied_attempts_total": 0,
+      "mean_latency_sec": 12.3,
+      "trigger_pos_recall": 1.0,
+      "trigger_neg_specificity": 1.0,
+      "trigger_accuracy": 1.0
+    }
+  },
+  "cross_harness_spread": [
+    {
+      "arm": "baseline",
+      "workflow_id": "feedback-triage",
+      "harness_pass_rates": {
+        "claude-code": 1.0,
+        "codex": 1.0,
+        "dsh": 1.0
+      },
+      "spread_pp": 0.0
+    },
+    {
+      "arm": "baseline",
+      "workflow_id": "report-archive",
+      "harness_pass_rates": {
+        "claude-code": 1.0,
+        "codex": 1.0,
+        "dsh": 1.0
+      },
+      "spread_pp": 0.0
+    },
+    {
+      "arm": "baseline",
+      "workflow_id": "weekly-digest",
+      "harness_pass_rates": {
+        "claude-code": 1.0,
+        "codex": 1.0,
+        "dsh": 1.0
+      },
+      "spread_pp": 0.0
+    },
+    {
+      "arm": "local-skill",
+      "workflow_id": "feedback-triage",
+      "harness_pass_rates": {
+        "claude-code": 1.0,
+        "codex": 1.0,
+        "dsh": 1.0
+      },
+      "spread_pp": 0.0
+    },
+    {
+      "arm": "local-skill",
+      "workflow_id": "report-archive",
+      "harness_pass_rates": {
+        "claude-code": 1.0,
+        "codex": 1.0,
+        "dsh": 1.0
+      },
+      "spread_pp": 0.0
+    },
+    {
+      "arm": "local-skill",
+      "workflow_id": "weekly-digest",
+      "harness_pass_rates": {
+        "claude-code": 1.0,
+        "codex": 1.0,
+        "dsh": 1.0
+      },
+      "spread_pp": 0.0
+    },
+    {
+      "arm": "mcp-resources",
+      "workflow_id": "feedback-triage",
+      "harness_pass_rates": {
+        "claude-code": 1.0,
+        "codex": 1.0
+      },
+      "spread_pp": 0.0
+    },
+    {
+      "arm": "mcp-resources",
+      "workflow_id": "report-archive",
+      "harness_pass_rates": {
+        "claude-code": 1.0,
+        "codex": 1.0
+      },
+      "spread_pp": 0.0
+    },
+    {
+      "arm": "mcp-resources",
+      "workflow_id": "weekly-digest",
+      "harness_pass_rates": {
+        "claude-code": 1.0,
+        "codex": 1.0
+      },
+      "spread_pp": 0.0
+    },
+    {
+      "arm": "thin-skill",
+      "workflow_id": "feedback-triage",
+      "harness_pass_rates": {
+        "claude-code": 1.0,
+        "codex": 1.0,
+        "dsh": 1.0
+      },
+      "spread_pp": 0.0
+    },
+    {
+      "arm": "thin-skill",
+      "workflow_id": "report-archive",
+      "harness_pass_rates": {
+        "claude-code": 1.0,
+        "codex": 1.0,
+        "dsh": 1.0
+      },
+      "spread_pp": 0.0
+    },
+    {
+      "arm": "thin-skill",
+      "workflow_id": "weekly-digest",
+      "harness_pass_rates": {
+        "claude-code": 1.0,
+        "codex": 1.0,
+        "dsh": 1.0
+      },
+      "spread_pp": 0.0
+    },
+    {
+      "arm": "tools-only",
+      "workflow_id": "feedback-triage",
+      "harness_pass_rates": {
+        "claude-code": 1.0,
+        "codex": 1.0,
+        "dsh": 1.0
+      },
+      "spread_pp": 0.0
+    },
+    {
+      "arm": "tools-only",
+      "workflow_id": "report-archive",
+      "harness_pass_rates": {
+        "claude-code": 1.0,
+        "codex": 1.0,
+        "dsh": 1.0
+      },
+      "spread_pp": 0.0
+    },
+    {
+      "arm": "tools-only",
+      "workflow_id": "weekly-digest",
+      "harness_pass_rates": {
+        "claude-code": 1.0,
+        "codex": 1.0,
+        "dsh": 1.0
+      },
+      "spread_pp": 0.0
+    }
+  ],
+  "mean_cross_harness_spread_pp": 0.0,
+  "attribution_counts": {
+    "exact_run_tag": 196,
+    "time_window_fallback": 0,
+    "none": 44
+  },
+  "excluded_fixture_outage_weekly_b2_runs": 4,
+  "fixture_cutoff_epoch": 1798124873.0,
+  "failure_reasons": {},
+  "same_model_family_claude_vs_dsh": [
+    {
+      "arm": "baseline",
+      "workflow_id": "feedback-triage",
+      "claude_code_pass": 1.0,
+      "dsh_pass": 1.0,
+      "abs_diff_pp": 0.0,
+      "claude_mean_s": 37.7,
+      "dsh_mean_s": 13.5
+    },
+    {
+      "arm": "baseline",
+      "workflow_id": "report-archive",
+      "claude_code_pass": 1.0,
+      "dsh_pass": 1.0,
+      "abs_diff_pp": 0.0,
+      "claude_mean_s": 13.0,
+      "dsh_mean_s": 9.9
+    },
+    {
+      "arm": "baseline",
+      "workflow_id": "weekly-digest",
+      "claude_code_pass": 1.0,
+      "dsh_pass": 1.0,
+      "abs_diff_pp": 0.0,
+      "claude_mean_s": 17.8,
+      "dsh_mean_s": 13.0
+    },
+    {
+      "arm": "local-skill",
+      "workflow_id": "feedback-triage",
+      "claude_code_pass": 1.0,
+      "dsh_pass": 1.0,
+      "abs_diff_pp": 0.0,
+      "claude_mean_s": 20.5,
+      "dsh_mean_s": 14.5
+    },
+    {
+      "arm": "local-skill",
+      "workflow_id": "report-archive",
+      "claude_code_pass": 1.0,
+      "dsh_pass": 1.0,
+      "abs_diff_pp": 0.0,
+      "claude_mean_s": 11.5,
+      "dsh_mean_s": 9.2
+    },
+    {
+      "arm": "local-skill",
+      "workflow_id": "weekly-digest",
+      "claude_code_pass": 1.0,
+      "dsh_pass": 1.0,
+      "abs_diff_pp": 0.0,
+      "claude_mean_s": 19.5,
+      "dsh_mean_s": 11.1
+    },
+    {
+      "arm": "thin-skill",
+      "workflow_id": "feedback-triage",
+      "claude_code_pass": 1.0,
+      "dsh_pass": 1.0,
+      "abs_diff_pp": 0.0,
+      "claude_mean_s": 16.7,
+      "dsh_mean_s": 14.8
+    },
+    {
+      "arm": "thin-skill",
+      "workflow_id": "report-archive",
+      "claude_code_pass": 1.0,
+      "dsh_pass": 1.0,
+      "abs_diff_pp": 0.0,
+      "claude_mean_s": 10.7,
+      "dsh_mean_s": 11.8
+    },
+    {
+      "arm": "thin-skill",
+      "workflow_id": "weekly-digest",
+      "claude_code_pass": 1.0,
+      "dsh_pass": 1.0,
+      "abs_diff_pp": 0.0,
+      "claude_mean_s": 29.7,
+      "dsh_mean_s": 15.7
+    },
+    {
+      "arm": "tools-only",
+      "workflow_id": "feedback-triage",
+      "claude_code_pass": 1.0,
+      "dsh_pass": 1.0,
+      "abs_diff_pp": 0.0,
+      "claude_mean_s": 19.0,
+      "dsh_mean_s": 13.6
+    },
+    {
+      "arm": "tools-only",
+      "workflow_id": "report-archive",
+      "claude_code_pass": 1.0,
+      "dsh_pass": 1.0,
+      "abs_diff_pp": 0.0,
+      "claude_mean_s": 11.8,
+      "dsh_mean_s": 9.6
+    },
+    {
+      "arm": "tools-only",
+      "workflow_id": "weekly-digest",
+      "claude_code_pass": 1.0,
+      "dsh_pass": 1.0,
+      "abs_diff_pp": 0.0,
+      "claude_mean_s": 18.8,
+      "dsh_mean_s": 13.8
+    }
+  ]
+}

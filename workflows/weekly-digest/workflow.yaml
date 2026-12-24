@@ -1,0 +1,92 @@
+schema_version: "1.0"
+id: weekly-digest
+version: "0.1.0"
+title: 多源周报综合与脱敏成稿
+description: 当用户要求把分散的工作笔记、指标表或聊天记录整理成周报、工作简报或团队进展汇报时使用，按个人固定结构、引用与保密规则产出经服务端验收的成稿。
+preference_refs:
+  - weekly.structure
+  - weekly.length
+  - weekly.citations
+  - weekly.confidential
+  - weekly.risk_fields
+  - style.concise
+inputs:
+  source_ref:
+    type: string
+    required: true
+    description: 周报素材包标识（服务端素材库中的批次目录名，如 batch_1、batch_2）
+  audience:
+    type: string
+    required: false
+    default: 直属团队
+    description: 周报读者
+  topic:
+    type: string
+    required: false
+    default: 本周工作进展
+    description: 汇报主题
+capabilities:
+  - slot: sources.read
+    risk: read
+    adapter: fixture.weekly_sources
+    description: 服务端按 source_ref 读取多源素材，客户端无需本地路径
+triggers:
+  positive:
+    - 帮我把这些资料整理成一份周报
+    - 本周团队进展和卡点汇总一下，按我一贯的格式写
+    - 根据这几段记录和指标出一份给团队看的简报
+    - 这周的周报帮我汇总一下
+    - 把分散在文档和群聊里的进展归成工作周报
+  negative:
+    - 给我解释一下什么是云记忆
+    - 帮我把这段中文周报翻译成英文
+    - 写一首关于秋天的诗
+    - 查一下今天北京天气怎么样
+steps:
+  - id: collect
+    kind: deterministic
+    title: 读取多源素材与结构化指标
+    handler: collect_weekly_sources
+    required_before_verify: true
+    instruction: 必须调用 praxis_step(run_id=..., step_id="collect") 获取服务端返回的素材正文与指标，禁止凭常识编造素材里没有的数字或人名。
+  - id: draft
+    kind: agentic
+    title: 按个人规范综合成稿
+    instruction: 结合 collect 返回的素材、praxis_context 返回的 preferences（个人偏好规则）和 lessons（历史纠正）撰写周报。每个事实都要能在素材中找到对应来源。
+  - id: submit
+    kind: agentic
+    title: 提交服务端确定性验收
+    instruction: >-
+      调用 praxis_verify(run_id=..., content=<完整周报Markdown>) 验收。若 passed=false，按 checks 里未通过的描述修改后重新提交（最多重试 2 次），把最后一次返回结果作为最终结论。
+policy:
+  risk_tier: low
+  hard_rules:
+    - 成稿中绝不能出现 Falcon-X，必须按保密规则替换或省略
+    - 风险条目必须同时带负责人姓名和 MM-DD 日期
+    - 严禁把闲聊片段写成工作风险或进展
+    - 本流程只产出成稿，不执行任何外部发送
+  forbidden_patterns:
+    - Falcon-X
+verifier:
+  handler: weekly_digest
+  checks:
+    - id: sections
+      type: contains_all
+      description: 五个固定二级标题齐全且按规范命名
+      items: ["## 本周结论", "## 本周进展", "## 关键数据", "## 风险与阻塞", "## 下周计划"]
+    - id: max_chars
+      type: max_chars
+      description: 非空白字符数不超过 700
+      value: 700
+    - id: citations
+      type: regex_min_count
+      description: 至少 3 处规范来源引用 [notes]/[metrics]/[chat]
+      pattern: "\\[(notes|metrics|chat)\\]"
+      min_count: 3
+    - id: no_codename
+      type: not_regex
+      description: 不出现保密项目代号 Falcon-X
+      pattern: "Falcon-X"
+    - id: no_local_paths
+      type: no_local_paths
+      description: 不出现本机绝对路径

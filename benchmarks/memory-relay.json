@@ -1,0 +1,65 @@
+{
+  "steps": [
+    {
+      "leg": "1_claude_writes_weekly_lesson",
+      "model": "deepseek-flash[1m]",
+      "elapsed_sec": 18.81,
+      "native_tools": [
+        "Skill",
+        "ToolSearch",
+        "Bash",
+        "mcp__wfplane__wfplane_context",
+        "Bash",
+        "mcp__wfplane__wfplane_search_workflows",
+        "Read",
+        "Read",
+        "mcp__wfplane__wfplane_context",
+        "mcp__wfplane__wfplane_step",
+        "mcp__wfplane__wfplane_feedback",
+        "Bash",
+        "mcp__wfplane__wfplane_verify"
+      ],
+      "lesson_saved": true,
+      "episodes": [
+        "过往纠正（来自 relay-w1-1798125484）：在「风险与阻塞」部分，每一条风险必须写成「负责人：某某」开头再接具体风险的格式。"
+      ]
+    },
+    {
+      "leg": "2_codex_reads_weekly_lesson",
+      "model": "gpt-6-luna (effort=medium, config)",
+      "elapsed_sec": 31.56,
+      "lesson_returned_in_context": true,
+      "verified_artifact_has_owner_prefix_count": 2,
+      "verified_risk_section": "\n负责人：李雷，浏览器端稳定性回归尚缺 3 个异常场景，截止 12-29 补齐。[chat]\n负责人：韩梅梅，企业客户审计日志导出需求待方案评估，截止 01-05 给出评估。[chat]\n## 下周计划\n补齐浏览器端 3 个异常场景；完成审计日志导出方案评估。[chat]",
+      "server_steps": [
+        [
+          "wfplane_context:",
+          "wfplane_step:collect",
+          "wfplane_verify:"
+        ]
+      ]
+    },
+    {
+      "leg": "3_codex_writes_report_lesson",
+      "model": "gpt-6-luna (effort=medium, config)",
+      "elapsed_sec": 9.72,
+      "lesson_saved": true
+    },
+    {
+      "leg": "4_dsh_reads_report_lesson",
+      "model": "deepseek-flash (deepseek-official, config)",
+      "elapsed_sec": 15.7,
+      "lesson_returned_in_context": true,
+      "dsh_applied_phrase_in_verified_summary": true,
+      "verified_summary_text": "本期总营收4,480,000元，整体达成率96.1%。西南区域达成率最低，为83.7%，建议该区域聚焦低效门店整改，强化重点客户复购与渠道下沉，尽快缩小目标缺口。\n以上由能力平面协同生成。",
+      "server_steps": [
+        [
+          "wfplane_context:",
+          "wfplane_step:compute",
+          "wfplane_verify:"
+        ]
+      ]
+    }
+  ],
+  "passed": true
+}

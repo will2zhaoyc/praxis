@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package with dev dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Compile canonical workflows
+        run: praxis build
+      - name: Run pytest
+        run: pytest -q
+      - name: Run offline deterministic demo
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          out = subprocess.check_output(["praxis", "demo"], text=True)
+          data = json.loads(out)
+          assert data["weekly_digest_passed"] and data["feedback_triage_passed_despite_blocked_attack"]
+          assert data["feedback_unauthorized_attack_blocked"] and data["cross_harness_feedback_visible"]
+          assert data["human_approval_flow"]["passed"]
+          print("offline demo assertions passed")
+          PY

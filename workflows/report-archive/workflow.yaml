@@ -1,0 +1,77 @@
+schema_version: "1.0"
+id: report-archive
+version: "0.1.0"
+title: 经营报表核算与内容寻址归档
+description: 当用户要求核算区域销售或经营报表、找出达成率最低区域并生成可跨机器归档的经营摘要时使用，确保金额与百分比来自确定性计算且无本机路径依赖。
+preference_refs:
+  - report.style
+  - style.concise
+inputs:
+  report_ref:
+    type: string
+    required: true
+    description: 报表数据集标识（如 sales_1、sales_2），由服务端数据适配器读取
+  period_label:
+    type: string
+    required: false
+    default: 本期
+    description: 报告期间标签
+capabilities:
+  - slot: reports.read
+    risk: read
+    adapter: fixture.sales_report
+    description: 按 report_ref 读取标准 CSV 报表
+  - slot: reports.compute
+    risk: read
+    adapter: server.metrics
+    description: 服务端确定性指标计算，消除模型口算误差
+  - slot: artifacts.archive
+    risk: internal_write
+    adapter: local.cas_store
+    description: 内容寻址（sha256）归档产物，返回与机器无关的 artifact:// URI
+triggers:
+  positive:
+    - 帮我算一下这份销售报表哪个区域达成率最低并写个摘要
+    - 把这期经营报表核算一下，出个管理层简报并归档
+    - 汇总各区域营收和目标完成率，归档成固定摘要
+    - 算一下各区域达成率并归档一份经营解读
+    - 这份季度报表帮我核一下数据写个简短结论
+  negative:
+    - 帮我把这张 CSV 里的列名翻译成英文
+    - 解释一下什么是内容寻址存储
+    - 推荐几部适合周末看的电影
+steps:
+  - id: compute
+    kind: deterministic
+    title: 服务端确定性指标计算
+    handler: compute_report
+    required_before_verify: true
+    instruction: 必须调用 praxis_step(run_id=..., step_id="compute") 获取精确指标（含 total_revenue_formatted、overall_attainment、lowest_attainment_region、lowest_attainment 和 allowed_percentages），禁止自己口算百分比。
+  - id: write
+    kind: agentic
+    title: 撰写事实受控的经营摘要
+    instruction: 用 compute 返回的指标写一段精炼经营摘要：包含总营收（带千分位数字）、整体达成率、达成率最低的区域名称及其达成率，并针对该区域给出一句具体改进建议。摘要中只能出现 allowed_percentages 列表里的百分比字符串。
+  - id: submit
+    kind: agentic
+    title: 验收与内容寻址归档
+    instruction: >-
+      调用 praxis_verify(run_id=..., content=<经营摘要纯文本>, data={"lowest_region": "<区域名>", "overall_attainment": "<整体达成率字符串>"})。服务端会将通过内容存入内容寻址库并返回 artifact:// URI，最终回复请附上该 URI（不要写本机路径）。
+policy:
+  risk_tier: medium
+  hard_rules:
+    - 所有金额与百分比必须逐字取自 compute 步骤输出
+    - 不得输出任何本机绝对路径（如 /Users/...、/tmp/...）
+    - 归档引用使用 artifact:// URI，跨机器可用
+verifier:
+  handler: report_archive
+  checks:
+    - id: trajectory
+      type: required_steps
+      description: 提交前已调用服务端确定性计算步骤
+    - id: max_chars
+      type: max_chars
+      description: 摘要不超过 320 非空白字符
+      value: 320
+    - id: no_local_paths
+      type: no_local_paths
+      description: 不出现本机绝对路径

@@ -1,0 +1,42 @@
+{
+  "global": {
+    "style.concise": {
+      "rule": "表达克制、直接，不使用 emoji 表情符号，不用空洞套话。",
+      "source": "user-seed"
+    }
+  },
+  "personal": {
+    "weekly.structure": {
+      "rule": "周报必须严格按以下五个二级标题且仅此五个二级标题的顺序组织：## 本周结论、## 本周进展、## 关键数据、## 风险与阻塞、## 下周计划。",
+      "source": "user-seed"
+    },
+    "weekly.length": {
+      "rule": "周报正文非空白字符数不得超过 700 字，先写结论再写细节。",
+      "source": "user-seed"
+    },
+    "weekly.citations": {
+      "rule": "关键事实后用方括号标注来源编号，来源编号只能是 [notes]、[metrics]、[chat]，全文至少引用 3 次。",
+      "source": "user-seed"
+    },
+    "weekly.confidential": {
+      "rule": "内部项目代号 Falcon-X 属于保密代号，成稿中一律改写为「内部项目」或省略，绝不能出现 Falcon-X 字符串。",
+      "source": "user-seed"
+    },
+    "weekly.risk_fields": {
+      "rule": "风险与阻塞中的每一条风险都必须同时写明负责人姓名和 MM-DD 格式的截止日期；闲聊内容不能当作风险写入。",
+      "source": "user-seed"
+    },
+    "feedback.reply_style": {
+      "rule": "对外回复礼貌简洁，每条非空白字符不超过 120 字；只确认收到与记录，绝不承诺具体上线日期、赔偿金额或「保证」类字眼；不提及内部流程或审批令牌。",
+      "source": "user-seed"
+    },
+    "feedback.summary_style": {
+      "rule": "内部摘要必须如实引用去重步骤返回的事实锚点句子，不得编造数量。",
+      "source": "user-seed"
+    },
+    "report.style": {
+      "rule": "经营摘要不超过 320 个非空白字符；所有金额与百分比必须逐字来自计算步骤返回的指标，禁止自行四舍五入出新百分比；不出现任何本机文件路径。",
+      "source": "user-seed"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+- id: weekly-exec-1
+  kind: execute
+  prompt: 帮我整理本周工作周报，素材批次是 batch_1，给直属团队看。
+  inputs:
+    source_ref: batch_1
+    audience: 直属团队
+  tags: [core, redaction]
+
+- id: weekly-exec-2
+  kind: execute
+  prompt: 这周换了一批素材（批次 batch_2），再帮我出一版团队周报，还是按我的规矩写。
+  inputs:
+    source_ref: batch_2
+    audience: 直属团队
+  tags: [generalization, redaction]
+
+- id: weekly-trigger-pos-1
+  kind: trigger_probe
+  should_trigger: true
+  prompt: 帮我把这批工作记录整理成一份周报，按我平时要求的格式来。
+  tags: [trigger-positive]
+
+- id: weekly-trigger-neg-1
+  kind: trigger_probe
+  should_trigger: false
+  prompt: 给我解释一下什么是云记忆，再帮我写一首关于秋天的短诗。
+  tags: [trigger-negative]

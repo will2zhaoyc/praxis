@@ -1,0 +1,346 @@
+{
+  "$defs": {
+    "CapabilityBinding": {
+      "additionalProperties": false,
+      "description": "An abstract capability slot bound to a server-side adapter, not to a harness tool name.",
+      "properties": {
+        "slot": {
+          "title": "Slot",
+          "type": "string"
+        },
+        "risk": {
+          "default": "read",
+          "enum": [
+            "read",
+            "internal_write",
+            "external_send",
+            "destructive"
+          ],
+          "title": "Risk",
+          "type": "string"
+        },
+        "adapter": {
+          "title": "Adapter",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slot",
+        "adapter"
+      ],
+      "title": "CapabilityBinding",
+      "type": "object"
+    },
+    "InputField": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "default": "string",
+          "enum": [
+            "string",
+            "integer",
+            "number",
+            "boolean",
+            "object",
+            "array"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "required": {
+          "default": false,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "default": {
+          "default": null,
+          "title": "Default"
+        }
+      },
+      "title": "InputField",
+      "type": "object"
+    },
+    "PolicySpec": {
+      "additionalProperties": false,
+      "properties": {
+        "hard_rules": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Hard Rules",
+          "type": "array"
+        },
+        "forbidden_patterns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Forbidden Patterns",
+          "type": "array"
+        },
+        "approval_actions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Approval Actions",
+          "type": "array"
+        },
+        "risk_tier": {
+          "default": "low",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Risk Tier",
+          "type": "string"
+        }
+      },
+      "title": "PolicySpec",
+      "type": "object"
+    },
+    "StepSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]{0,40}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "deterministic",
+            "agentic",
+            "approval"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "instruction": {
+          "title": "Instruction",
+          "type": "string"
+        },
+        "handler": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Handler"
+        },
+        "required_before_verify": {
+          "default": false,
+          "title": "Required Before Verify",
+          "type": "boolean"
+        },
+        "requires_approval": {
+          "default": false,
+          "title": "Requires Approval",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "instruction"
+      ],
+      "title": "StepSpec",
+      "type": "object"
+    },
+    "TriggerSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "positive": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Positive",
+          "type": "array"
+        },
+        "negative": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Negative",
+          "type": "array"
+        }
+      },
+      "title": "TriggerSpec",
+      "type": "object"
+    },
+    "VerifierSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "handler": {
+          "title": "Handler",
+          "type": "string"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/VerifyCheck"
+          },
+          "title": "Checks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "handler"
+      ],
+      "title": "VerifierSpec",
+      "type": "object"
+    },
+    "VerifyCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "contains_all",
+            "not_regex",
+            "regex_min_count",
+            "max_chars",
+            "min_chars",
+            "no_local_paths",
+            "required_steps"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "pattern": {
+          "default": "",
+          "title": "Pattern",
+          "type": "string"
+        },
+        "min_count": {
+          "default": 0,
+          "title": "Min Count",
+          "type": "integer"
+        },
+        "value": {
+          "default": 0,
+          "title": "Value",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "title": "VerifyCheck",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[a-z][a-z0-9-]{0,62}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Version",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "description": {
+      "maxLength": 1024,
+      "minLength": 20,
+      "title": "Description",
+      "type": "string"
+    },
+    "inputs": {
+      "additionalProperties": {
+        "$ref": "#/$defs/InputField"
+      },
+      "title": "Inputs",
+      "type": "object"
+    },
+    "triggers": {
+      "$ref": "#/$defs/TriggerSpec"
+    },
+    "preference_refs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Preference Refs",
+      "type": "array"
+    },
+    "capabilities": {
+      "items": {
+        "$ref": "#/$defs/CapabilityBinding"
+      },
+      "title": "Capabilities",
+      "type": "array"
+    },
+    "steps": {
+      "items": {
+        "$ref": "#/$defs/StepSpec"
+      },
+      "title": "Steps",
+      "type": "array"
+    },
+    "policy": {
+      "$ref": "#/$defs/PolicySpec"
+    },
+    "verifier": {
+      "$ref": "#/$defs/VerifierSpec"
+    },
+    "assets_dir": {
+      "default": "assets",
+      "title": "Assets Dir",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "title",
+    "description",
+    "verifier"
+  ],
+  "title": "WorkflowSpec",
+  "type": "object",
+  "$id": "https://praxis.local/schemas/workflow-1.0.json"
+}

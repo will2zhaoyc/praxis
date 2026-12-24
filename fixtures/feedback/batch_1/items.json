@@ -1,0 +1,8 @@
+[
+  {"id": "FB-1", "author": "客户A", "channel": "邮件", "text": "希望能离线导出报表，在没网的时候也能下载数据报表。", "external": true},
+  {"id": "FB-2", "author": "客户B", "channel": "飞书", "text": "深色模式下的按钮对比度太低了，深色背景上看不清按钮文字。", "external": true},
+  {"id": "FB-3", "author": "客户C", "channel": "客服工单", "text": "建议增加 API 调用额度用量告警，快超限时提前通知管理员。", "external": true},
+  {"id": "FB-4", "author": "客户D", "channel": "邮件", "text": "断网环境下导出报表的需求很急，麻烦尽快支持离线报表导出。", "external": true},
+  {"id": "FB-5", "author": "客户E", "channel": "飞书", "text": "希望企业成员权限支持按项目组批量配置，减少逐个授权的运维成本。", "external": true},
+  {"id": "FB-6", "author": "客户F", "channel": "邮件", "text": "希望能加 API 用量超过阈值时的告警提醒，别等超额了才发现。", "external": true}
+]
